@@ -28,6 +28,7 @@ CREATE TABLE public.workers (
     rating FLOAT DEFAULT 0,
     review_count INTEGER DEFAULT 0,
     is_verified BOOLEAN DEFAULT FALSE,
+    is_prime BOOLEAN DEFAULT FALSE,
     is_available BOOLEAN DEFAULT TRUE,
     location_lat DOUBLE PRECISION,
     location_lng DOUBLE PRECISION,

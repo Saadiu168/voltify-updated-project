@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { ChevronLeft, Send, Phone, MoreVertical, Image as ImageIcon } from "lucide-react";
+import { ChevronLeft, Send, Phone, MoreVertical, Image as ImageIcon, MessageSquare } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,29 +51,34 @@ export default function Chat() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] bg-slate-50">
+    <div className="flex flex-col h-[calc(100vh-64px)] bg-bg">
       {/* Chat Header */}
-      <header className="bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+      <header className="bg-card border-b border-white/5 px-4 py-3 flex items-center justify-between sticky top-0 z-10">
         <div className="flex items-center gap-3">
-          <Link to={id ? `/workers/${id}` : "/jobs"} className="p-1 hover:bg-slate-50 rounded-lg transition-colors">
+          <Link to={id ? `/workers/${id}` : "/jobs"} className="p-2 bg-white/5 rounded-xl text-text-main hover:bg-white/10 transition-colors border border-white/5">
             <ChevronLeft size={20} />
           </Link>
           <div className="flex items-center gap-2">
-            <Avatar className="w-9 h-9 border border-slate-100">
+            <Avatar className="w-10 h-10 border border-white/10">
               <AvatarImage src={worker?.image} />
-              <AvatarFallback>{worker?.name.substring(0, 2).toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="bg-primary/20 text-primary font-bold">
+                {worker?.name.substring(0, 2).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="text-sm font-bold text-secondary">{worker?.name}</h2>
-              <p className="text-[10px] text-green-500 font-medium">Online</p>
+              <h2 className="text-sm font-black text-text-main tracking-tight">{worker?.name}</h2>
+              <div className="flex items-center gap-1">
+                <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                <p className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Online</p>
+              </div>
             </div>
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="text-slate-400">
+          <Button variant="ghost" size="icon" className="text-text-muted hover:text-text-main">
             <Phone size={18} />
           </Button>
-          <Button variant="ghost" size="icon" className="text-slate-400">
+          <Button variant="ghost" size="icon" className="text-text-muted hover:text-text-main">
             <MoreVertical size={18} />
           </Button>
         </div>
@@ -83,12 +88,15 @@ export default function Chat() {
       <ScrollArea className="flex-1 p-4" viewportRef={scrollRef}>
         <div className="space-y-4 pb-4">
           {messages.length === 0 ? (
-            <div className="text-center py-10">
-              <p className="text-slate-400 text-xs italic">Start a conversation with {worker?.name}</p>
+            <div className="text-center py-20">
+              <div className="w-16 h-16 bg-card rounded-full flex items-center justify-center mx-auto mb-4 border border-white/5">
+                <MessageSquare className="text-text-muted opacity-30" size={32} />
+              </div>
+              <p className="text-text-muted text-xs italic">Start a conversation with {worker?.name}</p>
             </div>
           ) : (
-            <div className="text-center">
-              <span className="text-[10px] bg-slate-200 text-slate-500 px-2 py-1 rounded-full font-medium uppercase tracking-wider">Today</span>
+            <div className="text-center py-4">
+              <span className="text-[10px] bg-white/5 text-text-muted px-3 py-1 rounded-full font-bold uppercase tracking-widest border border-white/5">Today</span>
             </div>
           )}
           
@@ -106,15 +114,15 @@ export default function Chat() {
                   )}
                 >
                   <div className={cn(
-                    "max-w-[80%] px-4 py-2 rounded-2xl text-[12px] shadow-sm leading-relaxed",
+                    "max-w-[85%] px-4 py-3 rounded-2xl text-[13px] shadow-geometric leading-relaxed border",
                     isUser 
-                      ? "bg-primary text-white rounded-br-none" 
-                      : "bg-[#E2E8F0] text-text-main rounded-bl-none"
+                      ? "bg-primary text-white border-primary/20 rounded-br-none" 
+                      : "bg-card text-text-main border-white/5 rounded-bl-none"
                   )}>
-                    <p>{msg.text}</p>
+                    <p className="font-medium">{msg.text}</p>
                     <p className={cn(
-                      "text-[9px] mt-1 text-right opacity-70",
-                      isUser ? "text-white" : "text-text-muted"
+                      "text-[9px] mt-1.5 text-right font-bold uppercase tracking-tighter",
+                      isUser ? "text-white/70" : "text-text-muted opacity-60"
                     )}>
                       {msg.timestamp}
                     </p>
@@ -127,21 +135,21 @@ export default function Chat() {
       </ScrollArea>
 
       {/* Input Area */}
-      <div className="p-4 bg-white border-t border-slate-100 safe-bottom">
+      <div className="p-4 bg-card border-t border-white/5 safe-bottom">
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="text-slate-400 shrink-0">
+          <Button variant="ghost" size="icon" className="text-text-muted hover:text-text-main shrink-0 bg-white/5 rounded-xl border border-white/5 h-12 w-12">
             <ImageIcon size={20} />
           </Button>
           <Input 
             placeholder="Type a message..." 
-            className="flex-1 bg-slate-50 border-none rounded-xl focus-visible:ring-primary h-11"
+            className="flex-1 bg-white/5 border-white/10 rounded-xl focus:ring-primary h-12 text-sm text-text-main placeholder:text-text-muted/50"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
           />
           <Button 
             size="icon" 
-            className="bg-primary hover:bg-primary/90 text-white rounded-xl shrink-0 h-11 w-11 shadow-md shadow-primary/20"
+            className="bg-primary hover:bg-primary/90 text-white rounded-xl shrink-0 h-12 w-12 shadow-2xl shadow-primary/20 border border-white/10"
             onClick={handleSend}
           >
             <Send size={18} />

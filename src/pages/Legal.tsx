@@ -62,24 +62,24 @@ export default function Legal() {
   const activeContent = content[path as keyof typeof content] || content["/terms"];
 
   return (
-    <div className="px-4 py-6 space-y-6">
+    <div className="px-4 py-6 space-y-6 bg-bg min-h-full">
       <header className="flex items-center gap-3">
-        <Link to="/profile" className="p-2 bg-white rounded-lg shadow-sm border border-slate-100">
+        <Link to="/profile" className="p-2 bg-card rounded-xl shadow-geometric border border-white/5 text-text-main hover:bg-white/5 transition-colors">
           <ChevronLeft size={20} />
         </Link>
-        <h1 className="text-xl font-bold text-secondary">{activeContent.title}</h1>
+        <h1 className="text-xl font-black tracking-tight text-text-main">{activeContent.title}</h1>
       </header>
 
-      <div className="bg-white rounded-2xl p-6 border border-slate-100 space-y-8">
+      <div className="bg-card rounded-2xl p-6 border border-white/5 space-y-8 shadow-geometric">
         {activeContent.sections.map((section, idx) => (
           <section key={idx} className="space-y-2">
-            <h2 className="font-bold text-slate-900">{section.title}</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{section.body}</p>
+            <h2 className="font-bold text-text-main text-base">{section.title}</h2>
+            <p className="text-sm text-text-muted leading-relaxed">{section.body}</p>
           </section>
         ))}
         
-        <div className="pt-4 border-t border-slate-50">
-          <p className="text-[10px] text-slate-400">Last updated: October 2023</p>
+        <div className="pt-4 border-t border-white/5">
+          <p className="text-[10px] text-text-muted opacity-50">Last updated: April 2026</p>
         </div>
       </div>
     </div>

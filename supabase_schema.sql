@@ -22,6 +22,7 @@ CREATE TABLE public.workers (
     city TEXT,
     rating FLOAT DEFAULT 0,
     is_verified BOOLEAN DEFAULT FALSE,
+    is_prime BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 

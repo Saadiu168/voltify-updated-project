@@ -1,34 +1,24 @@
 # Voltify Project Structure & Deployment Guide
 
-## 📂 Next.js Frontend Structure (App Router)
+## 📂 Vite Frontend Structure (React SPA)
 
 ```text
-voltify-frontend/
+voltify/
 ├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (auth)/             # Auth group (Login, OTP)
-│   │   ├── (dashboard)/        # Main app group
-│   │   │   ├── workers/        # Worker discovery
-│   │   │   ├── chat/           # Real-time chat
-│   │   │   ├── bookings/       # Booking management
-│   │   │   └── profile/        # User/Worker profile
-│   │   ├── api/                # Client-side API proxies
-│   │   │   └── stripe/         # Stripe webhook proxy (if needed)
-│   │   ├── layout.tsx          # Root layout
-│   │   └── page.tsx            # Landing page
+│   ├── App.tsx                 # Main Routing & App Logic
+│   ├── main.tsx                # Entry point
 │   ├── components/             # UI Components
 │   │   ├── ui/                 # shadcn/ui primitives
-│   │   ├── chat/               # Chat-specific components
-│   │   ├── workers/            # Worker cards/lists
 │   │   └── layout/             # Navbar, BottomNav
-│   ├── hooks/                  # Custom React hooks (useChat, useAuth)
-│   ├── lib/                    # Utilities (supabase-client, stripe-client)
-│   ├── services/               # API service layers
-│   ├── store/                  # State management (Zustand/Jotai)
-│   └── types/                  # TypeScript definitions
+│   ├── data/                   # Mock Data & Constants
+│   ├── lib/                    # Utilities (cn helper)
+│   ├── pages/                  # Page Components (Home, Profile, etc.)
+│   ├── services/               # API service layers (Supabase, Gemini)
+│   └── index.css               # Global Styles & Tailwind
 ├── public/                     # Static assets
-├── .env.local                  # Environment variables
-├── tailwind.config.js          # Tailwind configuration
+├── .env.example                # Environment variables template
+├── vercel.json                 # Vercel SPA routing config
+├── vite.config.ts              # Vite configuration
 └── package.json                # Dependencies
 ```
 
@@ -39,7 +29,7 @@ voltify-frontend/
 ### 1. Supabase (Backend)
 1.  **Initialize**: Run `supabase init` in your project root.
 2.  **Schema**: Apply `supabase/schema.sql` via the Supabase Dashboard SQL Editor.
-3.  **Auth**: Enable Phone OTP in **Authentication > Providers**.
+3.  **Auth**: Enable Google Login or Phone OTP in **Authentication > Providers**.
 4.  **Edge Functions**:
     *   Set secrets: `supabase secrets set STRIPE_SECRET_KEY=sk_test_...`
     *   Deploy: `supabase functions deploy create-stripe-session`
@@ -48,11 +38,15 @@ voltify-frontend/
 ### 2. Vercel (Frontend)
 1.  **Connect**: Link your GitHub repository to Vercel.
 2.  **Environment Variables**:
-    *   `NEXT_PUBLIC_SUPABASE_URL`
-    *   `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-    *   `STRIPE_SECRET_KEY`
-    *   `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
-3.  **Build**: Vercel will auto-detect Next.js and deploy.
+    *   `VITE_SUPABASE_URL`: Your Supabase Project URL.
+    *   `VITE_SUPABASE_ANON_KEY`: Your Supabase Anon Key.
+    *   `VITE_STRIPE_PUBLISHABLE_KEY`: Your Stripe Public Key.
+    *   `GEMINI_API_KEY`: Your Google Gemini API Key.
+3.  **Build Configuration**:
+    *   **Framework Preset**: Vite (detected automatically).
+    *   **Build Command**: `npm run build`.
+    *   **Output Directory**: `dist`.
+4.  **SPA Routing**: Ensure `vercel.json` exists in the root (already added) to prevent 404s on page refresh.
 
 ---
 
