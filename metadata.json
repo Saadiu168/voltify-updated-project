@@ -1,0 +1,6 @@
+{
+  "name": "Voltify",
+  "description": "A local services marketplace to find electricians, plumbers, and technicians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
